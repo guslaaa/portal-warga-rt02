@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mode Gelap Otomatis & Elegan */
+html.dark body {
+  background-color: #090D16;
+  color: #F1F5F9;
+}
+
+html.dark header {
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  border-color: #1E293B !important;
+}
+
+html.dark section.bg-white,
+html.dark .bg-white {
+  background-color: #0F172A !important;
+  border-color: #1E293B !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-50\/40 {
+  background-color: #162033 !important;
+  border-color: #1E293B !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #1E293B !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #CBD5E1 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #94A3B8 !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-100 {
+  border-color: #1E293B !important;
+}
+
+html.dark input,
+html.dark select {
+  background-color: #090D16 !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-1 {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: floatSlow 5s ease-in-out 1.2s infinite;
+}
+
+.animate-float-3 {
+  animation: floatSlow 4.6s ease-in-out 2.4s infinite;
+}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+    /* Hilangkan header & footer bawaan browser */
+    @top-left { content: none; }
+    @top-center { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right {
+      content: "Halaman " counter(page) " dari " counter(pages);
+      font-size: 9pt;
+      color: #475569;
+      font-family: Arial, sans-serif;
+    }
+  }
+
+  /* Paksa warna & teks tetap tajam saat dicetak */
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @media print {
+  @page {
+    size: A4 portrait;
+    margin: 0; /* Wajib 0 agar URL & judul bawaan browser tidak muncul */
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 12mm 14mm !important; /* Pengganti margin kertas */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+}
+
