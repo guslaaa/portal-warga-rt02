@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
+import { put } from "@vercel/blob";
 import { getSession } from "@/lib/auth";
 
 export async function POST(request: Request) {
@@ -35,19 +34,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-
     const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    const filename = `berita-${Date.now()}.${ext}`;
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
+    const filename = `uploads/berita-${Date.now()}.${ext}`;
 
-    await mkdir(uploadDir, { recursive: true });
-    await writeFile(path.join(uploadDir, filename), buffer);
+    const blob = await put(filename, file, {
+      access: "public",
+      contentType: file.type,
+    });
 
     return NextResponse.json({
       status: "ok",
-      url: `/uploads/${filename}`,
+      url: blob.url,
     });
   } catch (error) {
     console.error("Upload error:", error);
