@@ -2,15 +2,18 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
   background-color: #F8FAFC;
   color: #0F172A;
   transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 .tabular-nums {
@@ -93,11 +96,11 @@ html.dark select {
 .animate-float-3 {
   animation: floatSlow 4.6s ease-in-out 2.4s infinite;
 }
+
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm 14mm;
-    /* Hilangkan header & footer bawaan browser */
+    margin: 0; /* Wajib 0 agar URL & judul bawaan browser tidak muncul */
     @top-left { content: none; }
     @top-center { content: none; }
     @top-right { content: none; }
@@ -111,19 +114,6 @@ html.dark select {
     }
   }
 
-  /* Paksa warna & teks tetap tajam saat dicetak */
-  body {
-    background: #ffffff !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  @media print {
-  @page {
-    size: A4 portrait;
-    margin: 0; /* Wajib 0 agar URL & judul bawaan browser tidak muncul */
-  }
-
   html,
   body {
     background: #ffffff !important;
@@ -133,6 +123,3 @@ html.dark select {
     print-color-adjust: exact;
   }
 }
-
-}
-
