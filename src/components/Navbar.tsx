@@ -37,25 +37,28 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-colors">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
         {/* Identitas RT */}
-        <a href="#beranda" className="flex items-center gap-3 shrink-0">
-          <span className="bg-emerald-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm whitespace-nowrap">
+        <a
+          href="#beranda"
+          className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1"
+        >
+          <span className="bg-emerald-600 text-white font-bold text-xs sm:text-sm px-2.5 sm:px-3.5 py-2 rounded-xl shadow-sm whitespace-nowrap shrink-0">
             {PORTAL_CONFIG.rtName}
           </span>
-          <div className="leading-tight">
-            <p className="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight whitespace-nowrap">
+          <div className="leading-tight min-w-0 flex-1">
+            <p className="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight truncate">
               PORTAL WARGA
             </p>
-            <p className="text-[11px] sm:text-xs text-slate-500 whitespace-nowrap">
+            <p className="text-[11px] sm:text-xs text-slate-500 truncate">
               {PORTAL_CONFIG.kelurahan} • {PORTAL_CONFIG.kecamatan}
             </p>
           </div>
         </a>
 
         {/* Navigasi Desktop + Tombol Mode Gelap/Terang */}
-        <div className="flex items-center gap-5 lg:gap-7">
+        <div className="flex items-center gap-2 sm:gap-5 lg:gap-7 shrink-0">
           <nav className="hidden md:flex items-center gap-6 lg:gap-7">
             {NAV_LINKS.map((item) => (
               <a
@@ -85,7 +88,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Buka Menu"
-            className="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"
+            className="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 shrink-0"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
